@@ -24,6 +24,18 @@ body {
     line-height: 1.55;
 }
 
+body > h1 {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 24px 20px;
+    color: var(--ink);
+    font-size: clamp(1.8rem, 4.2vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+
 .site-header {
     position: sticky;
     top: 0;
@@ -232,6 +244,7 @@ footer { border-top: 1px solid var(--line); text-align: center; color: var(--mut
     .nav-links { gap: 0; }
     .nav-links a { display: none; }
     .nav-links a:first-child { display: block; }
+    body > h1 { padding: 22px 16px 16px; }
     .page-shell { padding: 28px 16px 48px; }
     .hero { grid-template-columns: 1fr; min-height: auto; gap: 24px; margin: 10px 0 24px; }
     .hero h1 { font-size: clamp(42px, 14vw, 58px); letter-spacing: -2.5px; }
