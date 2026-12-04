@@ -1,8 +1,17 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+
+const testDataDirectory = fs.mkdtempSync(
+    path.join(os.tmpdir(), "truthguard-api-test-")
+);
+process.env.TRUTHGUARD_DB_PATH = path.join(testDataDirectory, "test.db");
 
 const app = require("../src/server");
+const { db } = require("../src/database");
 
 const server = app.listen(0, "127.0.0.1");
 
@@ -12,6 +21,8 @@ const baseUrl = () =>
 // Close the test server when testing finishes
 test.after(() => {
     server.close();
+    db.close();
+    fs.rmSync(testDataDirectory, { recursive: true, force: true });
 });
 
 // Test 1: Health endpoint

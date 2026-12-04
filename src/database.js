@@ -10,7 +10,8 @@ if (!fs.existsSync(dataDirectory)) {
     fs.mkdirSync(dataDirectory, { recursive: true });
 }
 
-const databasePath = path.join(dataDirectory, "truthguard.db");
+const databasePath = process.env.TRUTHGUARD_DB_PATH ||
+    path.join(dataDirectory, "truthguard.db");
 
 // Open or create the SQLite database
 const db = new Database(databasePath);
